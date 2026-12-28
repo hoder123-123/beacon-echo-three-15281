@@ -1,0 +1,16 @@
+{
+  "name": "prism15281",
+  "version": "1.0.0",
+  "description": "",
+  "main": "reference/game.mjs",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "start": "node serve.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

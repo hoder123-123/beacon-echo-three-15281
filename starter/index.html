@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>灯塔回波 · 起始工程</title>
+<style>body{background:#071927;color:white;text-align:center}canvas{height:80vh}</style>
+<p>方向键移动 · 按题面补全射击、弹幕、波次和结算</p>
+<script type=module>
+import * as T from '../node_modules/three/build/three.module.js'
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-30,30,40,-40,.1,100),r=new T.WebGLRenderer(),keys={}
+cam.position.z=50;r.setSize(600,800,false);document.body.append(r.domElement)
+const ship=new T.Mesh(new T.CircleGeometry(2,3),new T.MeshBasicMaterial({color:0x66ffdd}))
+ship.rotation.z=Math.PI/2;ship.position.y=-26;scene.add(ship)
+onkeydown=e=>{keys[e.code]=1;e.preventDefault()};onkeyup=e=>keys[e.code]=0
+r.setAnimationLoop(()=>{
+ ship.position.x=T.MathUtils.clamp(ship.position.x+((keys.ArrowRight||0)-(keys.ArrowLeft||0))*.4,-28,28)
+ ship.position.y=T.MathUtils.clamp(ship.position.y+((keys.ArrowUp||0)-(keys.ArrowDown||0))*.4,-36,36)
+ // TODO R2–R5
+ r.render(scene,cam)
+})
+</script>
